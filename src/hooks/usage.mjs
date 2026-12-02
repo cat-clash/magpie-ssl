@@ -224,7 +224,7 @@ function parseJson(text) {
   }
 }
 
-/** 卡片上显示的文字（text 窗口的 display） */
+/** 卡片上显示的文字（窗口的 display） */
 export const FREE_DISPLAY = "免费 · 10 次/分钟"
 
 /**
@@ -232,15 +232,19 @@ export const FREE_DISPLAY = "免费 · 10 次/分钟"
  *
  * 不发网络、不读凭据 —— 未登录也返回同一个窗口（它是产品事实，不是账号状态）。
  * 唯一的硬约束是限流（10 次/分钟/账号），写进 display 让用户知道边界在哪。
+ *
+ * ⚠ 返回形状是 **{ windows: [...] }**，不是裸数组：magpie 只认包了 windows 键的
+ *   对象（chatbox-bulk 的 unknownUsage() 同款；裸数组会被当成「没配额度」→「未知」）。
+ *   aside: true = 纯文字窗格，不参与限流路由。
  */
 export function usageHook() {
-  return async () => [
-    {
-      name: QUOTA_NAME,
-      used: 0,
-      remaining: 100,
-      display: FREE_DISPLAY,
-      text: true,
-    },
-  ]
+  return async () => ({
+    windows: [
+      {
+        name: QUOTA_NAME,
+        display: FREE_DISPLAY,
+        aside: true,
+      },
+    ],
+  })
 }

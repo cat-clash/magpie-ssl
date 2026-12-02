@@ -61,15 +61,17 @@ const OAUTH_CREDS = {
 
 // ── 钩子契约 ───────────────────────────────────────────────────────────────
 
-test("usageHook：返回 magpie 的 text 窗口，display 是「免费」且不编数字", async () => {
-  const windows = await usageHook()(COOKIE_CREDS)
+test("usageHook：返回 { windows: [...] } 的 text 窗口，display 是「免费」且不编数字", async () => {
+  const report = await usageHook()(COOKIE_CREDS)
+  assert.deepEqual(Object.keys(report), ["windows"], "必须是 { windows: [...] } 形状（裸数组会被当成没配额度）")
+  const windows = report.windows
   assert.equal(windows.length, 1)
   const w = windows[0]
-  assert.equal(w.text, true, "必须是 text 窗口，否则 magpie 会按数字渲染 used/remaining")
   assert.equal(w.display, FREE_DISPLAY)
   assert.match(w.display, /免费/)
   assert.equal(w.name, "AI 问答")
-  // text 窗口里没有 limit / unit —— 有就会渲染成「x / y」的数字进度条
+  // aside: true = 纯文字窗格；没有 limit / unit —— 有就会渲染成「x / y」的数字进度条
+  assert.equal(w.aside, true)
   assert.equal(w.limit, undefined)
   assert.equal(w.unit, undefined)
 })
@@ -84,11 +86,11 @@ test("usageHook：不发任何网络请求（httpFetch 与 globalThis.fetch 都�
 })
 
 test("usageHook：未登录 / 空参 / 非对象 → 同一个窗口（产品事实，不依赖账号）", async () => {
-  const expected = await usageHook()(COOKIE_CREDS)
-  assert.deepEqual(await usageHook()(null), expected)
-  assert.deepEqual(await usageHook()(undefined), expected)
-  assert.deepEqual(await usageHook()({ type: "success" }), expected)
-  assert.deepEqual(await usageHook()("nope"), expected)
+  const expected = (await usageHook()(COOKIE_CREDS)).windows
+  assert.deepEqual((await usageHook()(null)).windows, expected)
+  assert.deepEqual((await usageHook()(undefined)).windows, expected)
+  assert.deepEqual((await usageHook()({ type: "success" })).windows, expected)
+  assert.deepEqual((await usageHook()("nope")).windows, expected)
 })
 
 test("usageHook：入参是 getAuth() 函数也认，且不调用它（钩子不需要凭据）", async () => {
@@ -98,14 +100,14 @@ test("usageHook：入参是 getAuth() 函数也认，且不调用它（钩子不
     return COOKIE_CREDS
   })
   assert.equal(called, 0, "钩子不该解析凭据 —— 解析凭据 = 多一个炸点，而这里用不上")
-  assert.equal(windows[0].display, FREE_DISPLAY)
+  assert.equal(windows.windows[0].display, FREE_DISPLAY)
 })
 
 test("usageHook：getAuth() 抛错也不影响（凭据来源与钩子解耦）", async () => {
-  const windows = await usageHook()(async () => {
+  const report = await usageHook()(async () => {
     throw new Error("not signed in")
   })
-  assert.equal(windows[0].text, true)
+  assert.equal(report.windows[0].display, FREE_DISPLAY)
 })
 
 // ── 上游契约的纯函数（描述 DescribeUserBillingStatus 的形状，恢复真实查询时的积木）──────
