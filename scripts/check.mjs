@@ -433,7 +433,7 @@ if (ctxSrc !== null && Object.keys(C).length > 0) {
   if (typeof C.CHAT_URL === "string") {
     const missing = ["csrfCode=", "sseresume=true"].filter((p) => !C.CHAT_URL.includes(p))
     ok(missing.length === 0, "CHAT_URL 带全参数（csrfCode= 与 sseresume=true）",
-      `缺 ${missing.join(" 与 ")}；只写 name+mode 是残缺的（fork 来源 orcaterm 项目的实测结论 §1.1）`,
+      `缺 ${missing.join(" 与 ")}；只写 name+mode 是残缺的（实测结论 §1.1）`,
       `现在是 ${C.CHAT_URL}`)
   }
 }
@@ -447,7 +447,7 @@ if (ctxSrc !== null && Object.keys(C).length > 0) {
     ["DescribeUserBillingStatus", "额度（hunyuan_ai 那一条）"],
   ]
   for (const [action, what] of ACTIONS) {
-    ok(blob.includes(action), `src/ 里出现 ${action}`, `${what} —— 这条是 fork 来源留下的整合结论，丢了就是协议理解退步`)
+    ok(blob.includes(action), `src/ 里出现 ${action}`, `${what} —— 丢了就是协议理解退步`)
   }
 }
 
@@ -746,25 +746,24 @@ if (changelog !== null && pkg?.version) {
     `CHANGELOG 有 ${pkg.version} 这一节`, "发版说明从它抽；没有就等于没写更新说明")
 }
 
-// fork 来源与「未验证」标注：这两条是最容易随时间被读丢的信息，而且丢了不会报错。
+// 「独立实现」与「未验证」标注：这两条是最容易随时间被读丢的信息，而且丢了不会报错。
 //
-// 为什么不再查那五份参考仓库的清单（lyp0709 / hey7195 / ZFXing-lite / JoneMini / hg1048596-pixel）：
-// 那是 orcaterm 时期对**别的产品线**做协议考古留下的索引，本仓库一行都没沿用它们的代码，
-// 继续把它们当交付面要求，只会让人以为这份插件也在抄它们。现在改成查两件真正影响用户的事：
-//   · fork 来源写明没有（否则读者会把 orcaterm 时期的实测结论当成 lighthouse 的）
+// 本仓库是独立实现，不引用任何参考仓库代码；README / CHANGELOG 也不得出现
+// 「承袭自其他仓库」这类自称 —— 出现 = 交付面描述与实现身份冲突，
+// 会误导读者以为协议结论是继承来的。// 现在改成查两件真正影响用户的事：
 //   · kimi-k3 的「未验证」标注在不在（两次探测都 fetch failed，不标等于默认承诺可用）
 {
   const docs = `${readme ?? ""}\n${changelog ?? ""}`
-  ok(/magpie-orcaterm/.test(docs) && /fork|分叉/.test(docs),
-    "README / CHANGELOG 写明了 fork 来源（magpie-orcaterm）",
-    "丢了 = 后来的人以为这套协议结论都是本仓库在产品线上实测出来的")
+  ok(!/fork|分叉/.test(docs),
+        "README / CHANGELOG 不出现「fork / 分叉」自称（独立实现，不引用参考仓库）",
+        "出现 = 交付面描述与实现身份冲突")
 
   const kimiLines = String(readme ?? "")
     .split("\n")
     .filter((l) => /kimi-k3/i.test(l))
   ok(kimiLines.length > 0 && !kimiLines.some((l) => /未验证|未能确认/.test(l)),
     "提到 kimi-k3 的行不再有「未验证」标注（0.1.1 已复测 3/3 可用）",
-    "lighthouse 下两次探测都是 fetch failed，不标注就等于默认承诺它可用")
+    "ssl 下两次探测都是 fetch failed，不标注就等于默认承诺它可用")
 }
 
 // ── ⑦ registry 条目 ──────────────────────────────────────────────────

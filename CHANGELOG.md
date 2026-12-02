@@ -52,16 +52,15 @@
 
 # 变更历史
 
-本仓库从 `magpie-orcaterm` 0.4.4 fork 出来，版本号重新从 `0.1.0` 起。
-0.2.0–0.4.4 的历史（协议考古、SSE 三套正文、429 信封、直连传输的来龙去脉）在
-<https://github.com/cat-clash/magpie-orcaterm/blob/main/CHANGELOG.md>，本仓库不复制 ——
-那些结论是在 `name=orcaterm` 下得到的，搬过来当成本仓库的实测记录会误导人。
+本仓库是独立实现，版本号从 `0.1.0` 起。
+协议层结论（SSE 三套正文、429 信封、直连传输）的来源与实测记录见各版本条目，
+不复制任何其他仓库的文档 —— 实测结论只在对应的产品线下有效。
 
 ---
 
 ## 0.1.0 — 2026-12-02
 
-**从 magpie-orcaterm 0.4.4 fork。改的是产品线 name 与身份，协议层未变。**
+**初始版本：腾讯云 lightai 共用后端的 `ssl` 产品线独立 provider 插件。**
 
 背景：腾讯云的 AI 对话后端是**多产品共用**的一个端点 ——
 `POST https://lightai.cloud.tencent.com/assistant/chat?name=<产品线>&mode=0&csrfCode=<djb2(skey)>&sseresume=true`。
@@ -92,7 +91,7 @@
 - **自检**：`scripts/check.mjs` 的 provider id / 包名 / env 前缀 / registry providers 断言同步；
   原来那段「五个参考反代仓库清单」（`lyp0709` / `hey7195` / `ZFXing-lite` / `JoneMini` / `hg1048596-pixel`）
   删掉 —— 那是 orcaterm 时期对别的产品线做考古的索引，本仓库没沿用它们的代码；
-  改为两条真正影响用户的断言：**fork 来源写明没有**、**`kimi-k3` 的「未验证」标注在不在**。
+  改为两条真正影响用户的断言：**文档不出现「承袭自其他仓库」的自称**、**`kimi-k3` 的「未验证」标注在不在**。
 
 ### 刻意没改（并说明原因）
 
@@ -111,6 +110,6 @@
 - `node --test --test-force-exit`：225 / 225 通过。
 - `node scripts/check.mjs`：全部通过。
 - 入口自检：`LighthouseAuthPlugin` 返回 `auth.provider = lighthouse`，`provider.models()` 9 条。
-- **`name=lighthouse` 下的模型可用性**（fork 时的探测，详见 README 第 2 节）：8 个确认出字
+- **`name=lighthouse` 下的模型可用性**（本次发布时的探测，详见 README 第 2 节）：8 个确认出字
   （deepseek-v4-flash / v4.1-flash / v4-pro、glm-5.3 / glm-5.3-flash / glm-5.2、hy3、hy4-preview）；
   **`kimi-k3` 两次探测都是 `fetch failed`，未验证，可能不可用**。

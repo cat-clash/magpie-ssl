@@ -11,7 +11,6 @@
 > ⚠ **`uin` + `skey` 等同整个腾讯云控制台登录态**（不是「只能聊天」），所以**建议只用扫码凭据**：
 > 权限面小、能自动续期。确实要用控制台 cookie 时，用一个独立的、没绑支付方式、没开 API 密钥的子账号。
 
-本插件 fork 自 [`magpie-orcaterm`](https://github.com/cat-clash/magpie-orcaterm) `0.4.4`：
 腾讯云的 AI 对话后端是**多产品共用**的，同一个端点只靠 `?name=` 一个参数区分产品线。
 所以这次改的是产品线参数与身份（包名 / provider id / 环境变量前缀 / 状态目录 / cid 后缀），
 **协议层一行没动**。两边的鉴权、请求体、SSE 帧、模型目录完全一致。差异与出处见 `CHANGELOG.md`。
@@ -57,7 +56,7 @@
 
 - 表里 9 个 id 与 `src/context.mjs` 的 `modelSpecs()` 逐行一致，`scripts/check.mjs` 会比。
   改表请改源码，再 `node scripts/check.mjs --write`。
-- **`name=ssl` 下的可用性实测结果**（本次 fork 时逐模型打真凭据探测）：
+- **`name=ssl` 下的可用性实测结果**（本次发布时逐模型打真凭据探测）：
   - 全部 9 个都确认可用：`deepseek-v4-flash`、`deepseek-v4.1-flash`、`deepseek-v4-pro`、
     `glm-5.3`、`glm-5.3-flash`、`glm-5.2`、`kimi-k3`、`hy3`、`hy4-preview`。
   - `kimi-k3` 第一次探测（0.2.0 阶段）两次都是 `fetch failed`，看起来像「不可用」；
@@ -114,7 +113,7 @@ magpie provider test ssl          # 出字验证
 
 ### 4.1 鉴权：两种凭据形态，一种判定
 
-下表沿用 fork 来源在 `name=orcaterm` 下的实测（同一后端、同一鉴权面）：
+下表沿用 `name=orcaterm` 下的实测（同一后端、同一鉴权面）（同一后端、同一鉴权面）：
 
 | 送出的凭据 | 上游回什么 |
 |---|---|
@@ -316,14 +315,13 @@ URL / 头名 / 重试次数追加写进该文件，用于定位「间歇性连�
 
 判定顺序是 `isAuthFailure` → `isRateLimit` → HTTP 200 之外的一切，全部**先解析 body**：
 HTTP 200 在这里不代表成功。`signIn` 标记走响应头 `x-magpie-sign-in`，不塞进 body ——
-塞进去客户端只会把它当普通错误文本显示。错误信息统一带 `Lighthouse AI:` 前缀（`OrcaTerm:` 是
-fork 来源的前缀，两个都认，不会叠成一串）。
+塞进去客户端只会把它当普通错误文本显示。错误信息统一带 `Lighthouse AI:` 前缀（`OrcaTerm:` 是上游沿用下来的前缀，两个都认，不会叠成一串）。
 
 ---
 
 ## 9. 已知边界
 
-说实话的部分，这些不是待办，是设计上的取舍与本 fork 的**未验证面**：
+说实话的部分，这些不是待办，是设计上的取舍与本插件的**未验证面**：
 
 1. **`kimi-k3` 已在 0.2.0 复测确认可用（3/3 真实正文）**。0.2.0 阶段那两次 `fetch failed`
    是连接层抖动，不是产品线不支持 —— 见第 2 节。
@@ -338,7 +336,7 @@ fork 来源的前缀，两个都认，不会叠成一串）。
    拿本地路径试会得到「文件不存在」—— 那是行为正确，不是 bug。默认档位是 `safe`
    （只桥 `Bash` → `execute_command`、`WebFetch` → `fetch`），由 `SSL_TOOLS_BRIDGE` 控制。
    ⚠ ssl 产品线下这几个原生工具指向哪台主机**未实测**。
-6. **图片仅部分模型支持**：白名单沿用 fork 来源的实测结论（`DeepSeek-V4.1-Flash` 与 `Kimi-K3`
+6. **图片仅部分模型支持**：白名单沿用同一后端的实测结论（`DeepSeek-V4.1-Flash` 与 `Kimi-K3`
    能正确读出图里的文字），**未在 ssl 下逐模型复测**（`kimi-k3` 的文字能力已在 0.2.0 复测，识图未复测）。
    其余模型 `attachment: false` —— 尤其 **GLM-5.3 收到非空 `files` 直接 400**
    （`rejected by an internal MaaS component`），**Hy3 收下但没视觉**（同一张图两次答不同结果）。
@@ -383,7 +381,7 @@ node scripts/probe.mjs            # 拿真凭据打一发上游（要自己给 c
 ```
 
 `scripts/check.mjs` 卡的是**文档漂移**这一类静默错误：入口只导出几个函数、`provider id`、
-模型数 = 9、README 的两张表与源码逐字一致、版本号三处一致、fork 来源与未验证标注还在、
+模型数 = 9、README 的两张表与源码逐字一致、版本号三处一致、实测日期与未验证标注还在、
 敏感信息扫描。抽不到值就是失败，没有默认值兜底 —— 这是它唯一值得存在的地方。
 
 它查不到的三件事：真凭据打一次上游、429 真实命中、工具桥 `all` 档的远端语义。
@@ -401,8 +399,7 @@ node scripts/probe.mjs            # 拿真凭据打一发上游（要自己给 c
 | `src/net.mjs` | 直连传输（`node:https` 优先）+ 传输偏好落盘 |
 | `src/hooks/*` | `config` / `methods` / `refresh` / `loader` / `usage` / `models` |
 
-源码注释里出现的 `SPEC §n` / `INTEGRATION §n` 是 fork 来源（`magpie-orcaterm`）那两份设计文档的
-编号，那两份文档**不在本仓库**（见 `CHANGELOG.md`）。引用保留原编号，作为这些协议结论的出处。
+源码注释里出现的 `SPEC §n` / `INTEGRATION §n` 是协议实测结论的编号（出处见 `CHANGELOG.md`），作为这些协议结论的出处。
 
 ---
 

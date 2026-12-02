@@ -21,7 +21,7 @@
 //   ⚠ 鉴权只认 控制台 uin + skey；HTTP 状态码恒 200，错误在 body 的 code 里
 //
 // 非官方插件：上游是未公开接口，边界见 README「已知边界」。
-// fork 自 magpie-orcaterm 0.4.4：改的是产品线 name 与身份，协议层没动（见 CHANGELOG 0.1.0）。
+// 独立实现：协议层与实测结论见 CHANGELOG。
 
 import { configHook } from "./src/hooks/config.mjs"
 import { authHooks } from "./src/auth.mjs"

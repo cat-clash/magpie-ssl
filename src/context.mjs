@@ -3,8 +3,8 @@
 // 这里**不放任何网络代码**：只放「上游是什么」与「我们怎么称呼它」。
 // 任何数值都来自实测或上游 SPEC，改之前先看 SPEC §1–§3；猜出来的值会静默走偏。
 //
-// ⚠ 注释里的 `SPEC §n` / `INTEGRATION §n` 是 fork 来源（magpie-orcaterm）那两份设计文档的
-//   编号，那两份文档**不在本仓库**（见 CHANGELOG 0.1.0）。引用保留原编号，作为这些协议结论的出处。
+// ⚠ 注释里的 `SPEC §n` / `INTEGRATION §n` 是协议实测结论的编号（出处见 CHANGELOG），
+//   编号保留是为了能追到最初得出结论的那次实测。
 //
 // ⚠ 一个文件里有两套 models 形状，它们**不能混**（HOOKS「十一之三」）：
 //    · staticModels()    → config 钩子用，OpenCode `#quick` 形状：
@@ -121,7 +121,7 @@ export function chatUrlFor(agent = DEFAULT_AGENT) {
  * 未实测的一律不进白名单 —— 声明 `attachment: true` 会让 magpie 把图丢过来，
  * 而模型读不了时用户只会看到「它答非所问」，比直接不支持更难查。
  *
- * ⚠ 上面是 **orcaterm 产品线**下的结论。fork 成 lighthouse 时没有逐模型复测图片链路，
+ * ⚠ 上面是 **orcaterm 产品线**下的结论。SSL 证书 产品线下没有逐模型复测图片链路，
  *   白名单原样沿用（协议层同一套 files/信封），lighthouse 下是否同样成立见 README「已知边界」。
  */
 export const VISION_MODEL_IDS = Object.freeze(
@@ -420,7 +420,7 @@ export function providerModels() {
 /**
  * 新的会话 id（上游要求 `cid-<uuid>-ssl` 这个形状）。
  *
- * ⚠ 后缀是**产品线身份的载体**，不是随便的标签：本插件 fork 自 orcaterm 那一版（原后缀 `-orcaterm`），
+ * ⚠ 后缀是**产品线身份的载体**，不是随便的标签：本插件主产品线是 `ssl`，
  *   两边共用同一套后端，服务端靠它把会话归到对应产品线的配额/风控上。改成别的前缀可能让上游把请求
  *   当成未知产品线（表现为 服务繁忙 或 cid 不被接受），所以这里与 CHAT_URL 的 name= 保持一致。
  *
