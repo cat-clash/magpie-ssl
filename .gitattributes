@@ -1,0 +1,12 @@
+# 换行与二进制统一在这里钉死，别指望每台机器、每个 CI runner 的 git 配置一致。
+#
+# 起因：首次上 GitHub Actions，windows-latest 把 README.md 检出成 CRLF，
+# 而 scripts/check.mjs 的生成块恒为 LF —— 于是 CI 报「第 N 行不一致」，
+# 本地却全绿。这类「只有 CI 才挂」的假失败最耗时间，从源头掐掉。
+* text=auto eol=lf
+
+# 二进制：不要做换行/编码转换
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.tgz binary

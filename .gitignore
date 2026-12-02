@@ -1,0 +1,29 @@
+# 运行期产物
+node_modules/
+npm-debug.log*
+*.tgz
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地调试留下的东西（凭据相关一律不入库，见 README「隐私」）
+*.log
+*.bak-*
+.env
+.env.*
+!/.env.example
+coverage/
+*.tsbuildinfo
+
+_test.log
+_check.log
+
+_login-*.txt
+_probe-*.mjs
+
+_qrpage.mjs
+qr-page*.png

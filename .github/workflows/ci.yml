@@ -1,0 +1,44 @@
+name: CI
+
+# 每次 push 到 main / 任何 PR 都跑两条：
+#   · node --test              —— 行为正确性（纯单元，mock fetch / mock SSE，不联网）
+#   · node scripts/check.mjs   —— 交付面契约（入口只导出一个函数、provider id、模型数 = 9、
+#                                 README 的上游端点表与硬限制表没跟 src/context.mjs 脱节、
+#                                 版本号三处一致、敏感信息扫描）
+#
+# 为什么两个都要跑：这两条错的东西「装得上、跑得通、只是不对」——
+# 测试绿但 check 红 = 文档已经把用户带错；check 绿但测试红 = 翻译层有 bug。
+#
+# 平台：插件本身跨平台（无原生依赖），但 Windows 与 Linux 的路径分隔符、换行、
+# 控制台编码都不同，两边都跑一遍才算数。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        # engines 承诺的是 `^22.19.0 || >=24.0.0`，所以两条线都要覆盖。
+        # 只测 22 会漏掉 24 的行为差异（TE 里 --test-force-exit 与流式 API 都有过变更）。
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 插件运行时零依赖，不跑 npm ci；两条命令都直接由 node 执行。
+      - name: 插件自检
+        run: node scripts/check.mjs
+
+      - name: 单元测试
+        run: node --test --test-force-exit
