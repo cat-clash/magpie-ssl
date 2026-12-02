@@ -225,7 +225,7 @@ function parseJson(text) {
 }
 
 /** 卡片上显示的文字（窗口的 display） */
-export const FREE_DISPLAY = "免费 · 10 次/分钟"
+export const FREE_DISPLAY = "免费"
 
 /**
  * 额度窗口：静态「免费」。
