@@ -1,6 +1,6 @@
 {
   "package": "magpie-ssl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "name": "腾讯云 SSL 证书 AI TENCENT",
   "providers": [
     "ssl"

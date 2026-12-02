@@ -1,6 +1,6 @@
 # 腾讯云 SSL 证书 AI TENCENT · magpie / OpenCode 供应商插件
 
-> `0.1.0` · provider id 固定为 **`ssl`**
+> `0.1.1` · provider id 固定为 **`ssl`**
 >
 > 本文档只描述**当前代码**的行为。版本变更历史见 [`CHANGELOG.md`](./CHANGELOG.md)。
 
@@ -112,7 +112,7 @@ magpie provider test ssl          # 出字验证
 
 - 卡片上的账号名取 `accountId`（`SSL AI·…`），去重靠 `uid`（`ssl:uin:<uin>`，
   与 orcaterm 版本的 `uin:<uin>` 前缀不同 —— 两个插件同时装时是两张独立的卡片，不互相覆盖）；
-- 额度显示来自 `hunyuan_ai` 那一条 `usageStats`，单位是「次」；
+- 额度卡片显示「免费 · 10 次/分钟」（静态文本，不查上游 —— 原因见 CHANGELOG 0.4.5 / 0.2.1 / 0.1.1）；
 - 凭据过期由 `auth.refresh` 续期。**新链路**（`kind: "oauth"`）能自己续，旧链路
   （`kind: "cookie"`）续不了，只能重新登录。
 
