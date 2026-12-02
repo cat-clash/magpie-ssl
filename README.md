@@ -33,6 +33,20 @@
 不做的事：不代理实例的 SSH、不调账单 / TAT 接口、不写第二个凭据文件
 （凭据只落 magpie 的 `plugin-auth.json`）。
 
+### 同一后端的其他 provider
+
+腾讯云的 AI 对话后端（`lightai.cloud.tencent.com`）是**多产品共用**的，只靠 `?name=` 区分产品线。
+下面三个插件和本插件共用同一后端、同一套鉴权、同一个额度池（`hunyuan_ai` 1000 次/月），
+**可以同时安装**，各自是独立的 provider 卡片：
+
+| provider | 插件 | 安装 |
+|---|---|---|
+| `orcaterm` | [magpie-orcaterm](https://github.com/cat-clash/magpie-orcaterm) · 腾讯 OrcaTerm（遨驰终端） | `magpie plugin add github:cat-clash/magpie-orcaterm` |
+| `lighthouse` | [magpie-lighthouse](https://github.com/cat-clash/magpie-lighthouse) · 腾讯云 Lighthouse AI（轻量应用服务器） | `magpie plugin add github:cat-clash/magpie-lighthouse` |
+| `cvm` | [magpie-cvm](https://github.com/cat-clash/magpie-cvm) · 腾讯云 CVM AI（云服务器） | `magpie plugin add github:cat-clash/magpie-cvm` |
+
+> 额度是**账号级单池**：装四个不会让额度翻倍；但某一条撞限流（10 次/分）时，换另一个 provider 发能立刻继续。
+
 ---
 
 ## 2. 模型表（9 个）
@@ -75,7 +89,7 @@
 ## 3. 安装与登录
 
 ```bash
-magpie plugin add ./magpie-ssl    # 本地路径安装
+magpie plugin add github:cat-clash/magpie-ssl   # 从 GitHub 安装
 magpie plugin login ssl           # 选任意一种登录方式
 magpie provider on ssl            # ← 必须在 login 之后
 magpie provider test ssl          # 出字验证
