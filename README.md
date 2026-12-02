@@ -57,15 +57,15 @@
 <!-- BEGIN GENERATED:model-table 由 scripts/check.mjs 生成，勿手改 -->
 | 上游 model | 展示名 | 思考 | 上下文 |
 |---|---|---|---|
-| `TokenHub/deepseek-v4-pro` | Deepseek-V4-Pro | ✓ | `128000` |
-| `TokenHub/deepseek-v4-flash` | DeepSeek-V4-Flash | — | `128000` |
-| `TokenHub/deepseek-v4.1-flash` | DeepSeek-V4.1-Flash | — | `128000` |
-| `TokenHub/glm-5.3` | GLM-5.3 | ✓ | `200000` |
-| `TokenHub/glm-5.3-flash` | GLM-5.3-Flash | — | `200000` |
-| `TokenHub/glm-5.2` | GLM-5.2 | — | `200000` |
-| `TokenHub/kimi-k3` | Kimi-K3 | — | `256000` |
-| `Hunyuan3/hy3` | Hy3 | ✓ | `256000` |
-| `Hunyuan3/hy4-preview` | Hy4-preview | ✓ | `256000` |
+| `TokenHub/deepseek-v4-pro` | Deepseek-V4-Pro Free | ✓ | `128000` |
+| `TokenHub/deepseek-v4-flash` | DeepSeek-V4-Flash Free | — | `128000` |
+| `TokenHub/deepseek-v4.1-flash` | DeepSeek-V4.1-Flash Free | — | `128000` |
+| `TokenHub/glm-5.3` | GLM-5.3 Free | ✓ | `200000` |
+| `TokenHub/glm-5.3-flash` | GLM-5.3-Flash Free | — | `200000` |
+| `TokenHub/glm-5.2` | GLM-5.2 Free | — | `200000` |
+| `TokenHub/kimi-k3` | Kimi-K3 Free | — | `256000` |
+| `Hunyuan3/hy3` | Hy3 Free | ✓ | `256000` |
+| `Hunyuan3/hy4-preview` | Hy4-preview Free | ✓ | `256000` |
 <!-- END GENERATED:model-table -->
 
 - 表里 9 个 id 与 `src/context.mjs` 的 `modelSpecs()` 逐行一致，`scripts/check.mjs` 会比。
